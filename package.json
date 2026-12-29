@@ -1,0 +1,25 @@
+{
+  "name": "@ares/data-localization-locales",
+  "version": "1.0.0",
+  "description": "Localization locales and translation utilities",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "localization",
+    "locales",
+    "translation",
+    "i18n"
+  ],
+  "author": "Roberto Stefani",
+  "license": "MIT",
+  "dependencies": {
+    "@ares/data-objects": "workspace:^"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*"
+  }
+}
