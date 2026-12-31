@@ -37,23 +37,22 @@ export function getAvailableCountryCodes(...modules) {
   return {...modules.reduce((acc, module) => ({ ...acc, ...module.COUNTRY_CODES }), {})};
 };
 
+function resolveTranslation(lang, key, languages, fallback) {
+  if (typeof lang === "function") {
+    return lang(null, languages, fallback);
+  }
+  if (typeof lang === "object" && lang !== null) {
+    return getByPropertyPath(lang, key);
+  }
+  return null;
+}
+
 export function translate(key, languages, fallback = null, formatter = null) {
   for (const lang of languages) {
-    let ret = null ;
-    switch (typeof lang) {
-      case "string":
-        languages = ret;
-      case "function":
-        ret = lang(ret, languages, fallback);
-        break;
-      case "object":
-        ret = getByPropertyPath(lang, key);
-        break;
-      default:
-        ret = null;
-    }
-    if (ret!==null && ret!==undefined) {
-      if(formatter && typeof formatter === "function"){
+    let ret = resolveTranslation(lang, key, languages, fallback);
+    
+    if (ret !== null && ret !== undefined) {
+      if (typeof formatter === "function") {
         ret = formatter(ret);
       }
       return ret;
@@ -65,7 +64,11 @@ export function translate(key, languages, fallback = null, formatter = null) {
 export function i18nObjectTranslate(key, languages, fallback = null, formatter = null) {
   for (const lang of languages) {
     if (key[lang]) {
-      return key[lang];
+      let ret = key[lang];
+      if (typeof formatter === "function") {
+        ret = formatter(ret);
+      }
+      return ret;
     }
   }
   return fallback !== null && fallback !== undefined ? fallback : key;
